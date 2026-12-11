@@ -51,7 +51,7 @@ The preset sets `"jsx": "react-jsx"` and `"jsxImportSource": "@brishstack/js"`. 
 
 Supported environments:
 - Browsers: the last two versions of Chrome, Edge, Firefox and Safari; Safari on iOS 16 and later.
-- Server rendering: Node.js 20+, Bun, Deno.
+- Server rendering: Node.js 22+ (Node.js 20 reached end-of-life in April 2026), Bun, Deno.
 
 **7. Build tool: `tsc` only.** One output file per source file, so bundlers can drop unused modules and CDN users load only what they import. A single-file bundle can be added per package with esbuild if needed.
 
@@ -95,8 +95,10 @@ Bootstrap 5 also uses `--bs-*` variables and `data-bs-*` attributes. To avoid cl
 
 **15. Releases: Changesets, GitHub Actions and npm Trusted Publishing.**
 - Each pull request that changes a package includes a changeset describing the change.
-- A "Release" pull request collects them, bumps versions and writes changelogs. Merging it publishes.
-- Publishing uses npm Trusted Publishing (OIDC), so no npm token exists. Every release has a provenance attestation linking it to its source commit.
+- To release, a maintainer runs `npm run version-packages` (Changesets) locally. It bumps the version and writes the changelog; the maintainer commits it with their sign-off and pushes it to `main`.
+- On `main`, the release workflow publishes any version that is not on npm yet, then tags it. Bots never author commits.
+- Publishing uses npm Trusted Publishing (OIDC), so no npm token exists. Every release has a provenance attestation linking it to its source commit; provenance requires the repository to be public.
+- Workflows use only GitHub's official actions (`actions/*`); no third-party actions.
 - Releases only happen from `main` after all checks pass.
 
 **16. Versions start at `0.1.0`.** While on `0.x`, minor versions may contain breaking changes, each listed in the changelog. A package reaches `1.0.0` when:

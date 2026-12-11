@@ -10,7 +10,7 @@ Thanks for helping. This guide applies to every repository in the BrishStack org
 
 ## Setting up
 
-Each package is its own repository. You need Node.js 20 or later.
+Each package is its own repository. You need Node.js 22 or later.
 
 ```sh
 git clone git@github.com:BrishStack/<package>.git
@@ -54,6 +54,12 @@ While a package is on `0.x`, breaking changes use a **minor** bump and must be c
 - Public CSS names use the `bs` prefix (`--bs-*`, `.bs-*`, `data-bs-*`) and must not reuse a Bootstrap 5 name.
 - Interactive components must work with keyboard alone and with screen readers. Document the keyboard behaviour; it is part of the public API.
 - User-visible text must be overridable (no hard-coded English in components).
+
+## Releasing (maintainers)
+
+1. Run `npm run version-packages`. It turns the pending changesets into a version bump and changelog entries.
+2. Review the diff, then commit it with `git commit -s -m "chore: release vX.Y.Z"` and push to `main`.
+3. The release workflow publishes the new version to npm with provenance and tags it. Nothing needs an npm token.
 
 ## Developer Certificate of Origin (DCO)
 
