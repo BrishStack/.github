@@ -8,37 +8,40 @@ Changing a decision is fine. Do it with a pull request that edits this file and 
 
 **1. Audience: a general frontend stack for anyone.** BrishCore uses the published packages exactly as any other project would. Consequences: stable public APIs, TypeScript types, browser support guarantees, and documentation written for people who have never seen BrishCore.
 
-**2. Repositories: one per package.** Each package has its own repository, issues, CI and releases under the `BrishStack` GitHub organisation. A change that spans packages lands and releases in the lower package first.
+**2. Repositories: one per product area.** Packages that change together share a repository under the `BrishStack` GitHub organisation (written `brishstack/<name>` below), with one CI setup, and each is published to npm on its own. A change across packages in one repository lands in one pull request. Across repositories, it lands and releases in the lower package first.
 
-**3. Dependencies between packages: independent versions, shared runtime as a peer dependency.**
-- Each package has its own semantic version and changelog.
-- `@brishstack/js` and `@brishstack/css` are **peer dependencies** of packages that use them, so an app always has exactly one copy. Two copies of `@brishstack/js` would silently break reactivity: a signal from one copy is not tracked by effects from the other.
-- `@brishstack/js` warns at load time if a second copy is present.
-- Packages without shared state (for example `@brishstack/icons`) are normal dependencies.
+**3. Dependencies between packages: shared runtime as a peer dependency.**
+- The packages in `brishstack/js` share one version number. Other packages have their own semantic version. Each package has its own changelog.
+- `@brishstack/signals` (the reactive engine) and `@brishstack/css` are **peer dependencies** of packages that use them, so an app always has exactly one copy. Two copies of the engine would silently break reactivity: a signal from one copy is not tracked by effects from the other.
+- `@brishstack/signals` warns at load time if a second copy is present.
+- Packages without shared state are normal dependencies.
 
 ## Packages and build order
 
 | # | Repository | npm package | Contents |
 | --- | --- | --- | --- |
-| 1 | `tsconfig` | `@brishstack/tsconfig` | Shared TypeScript configuration |
-| 2 | `js` | `@brishstack/js` | Reactivity, DOM rendering, JSX runtime, server rendering, hydration |
-| 2 | `compiler` | `@brishstack/compiler` | Build plugin (Vite, Rollup, esbuild, Bun) and command-line tool compiling JSX to direct DOM code (`<template>` cloning, server output, hydration); required for JSX; released together with `js` |
-| 3 | `css` | `@brishstack/css` | Utility CSS engine, build CLI, browser runtime, design tokens |
-| 3 | `primitives` | `@brishstack/primitives` | Unstyled, accessible component behaviour: focus, keyboard, ARIA, positioning, dismissal |
-| 4 | `icons` | `@brishstack/icons` | Original icon set, stroke and fill |
-| 5 | `ui` | `@brishstack/ui` | Styled, accessible components built on `primitives` and `css` |
-| 6 | `router` | `@brishstack/router` | Client-side router and history |
-| 6 | `editor` | `@brishstack/editor` | Block editor, including input-method (IME) helpers for Bangla and other scripts |
-| 7 | `press` | `@brishstack/press` | Markdown-to-static-site generator (VitePress-style) |
-| 8 | `docs` | none | The documentation site, built with `press` |
+| 1 | `brishstack/tsconfig` | `@brishstack/tsconfig` | Shared TypeScript configuration |
+| 2 | `brishstack/js` | `@brishstack/signals` | Reactive engine, usable without any UI |
+| 2 | `brishstack/js` | `@brishstack/js` | Components and control flow for any renderer |
+| 2 | `brishstack/js` | `@brishstack/store` | State management |
+| 2 | `brishstack/js` | `@brishstack/web` | DOM renderer, JSX element types, `html` templates, server rendering, hydration |
+| 2 | `brishstack/js` | `@brishstack/compiler` | Build plugin (Vite, Rollup, esbuild, Bun) and command-line tool compiling JSX to direct DOM code (`<template>` cloning, server output, hydration); required for JSX |
+| 3 | `brishstack/css` | `@brishstack/css` | Utility CSS engine, build CLI, browser runtime, design tokens |
+| 3 | `brishstack/ui` | `@brishstack/primitives` | Unstyled, accessible component behaviour: focus, keyboard, ARIA, positioning, dismissal |
+| 4 | `brishstack/ui` | `@brishstack/icons` | Original icon set, stroke and fill |
+| 5 | `brishstack/ui` | `@brishstack/ui` | Styled, accessible components built on `primitives` and `css` |
+| 6 | `brishstack/router` | `@brishstack/router` | Client-side router and history |
+| 6 | `brishstack/editor` | `@brishstack/editor` | Block editor, including input-method (IME) helpers for Bangla and other scripts |
+| 7 | `brishstack/press` | `@brishstack/press` | Markdown-to-static-site generator (VitePress-style) |
+| 8 | `brishstack/docs` | none | The documentation site, built with `press` |
 
 The order is the build order: each package only depends on packages above it.
 
-**17. Package boundaries.** `@brishstack/js` stays focused. The router, the editor and the compiler are separate packages because they change at different speeds and many apps don't need them. The compiler is a build tool, not runtime code, but it is versioned and released together with `js` because its output targets `js`'s DOM helpers.
+**17. Package boundaries: one package per purpose.** People install only what they use: `store` needs only `signals`, so it works without components or a renderer. `js` holds no DOM code, so other renderers can be added beside `web`. The router, the editor and the compiler are separate packages because they change at different speeds and many apps don't need them. The compiler is a build tool, not runtime code, but it is versioned and released together with `web` because its output targets `web`'s DOM helpers.
 
 **21. Headless primitives: `@brishstack/primitives`, the behaviour layer under `ui`.** In the spirit of Radix UI, Base UI and Ark UI: components with all the behaviour and no styles. Dialog, popover, menu, select, combobox, tabs, tooltip, accordion and the rest handle focus management, keyboard interaction, ARIA roles and states, positioning, dismissal (outside click, Escape) and scroll locking, following the WAI-ARIA Authoring Practices.
 - **Two layers in one package.** A behaviour function per component (`createDialog()` returning state and prop getters) for full control, and compound components built on it (`<Dialog.Root>`, `<Dialog.Trigger>`, `<Dialog.Content>`) for everyday use.
-- **Built directly on `@brishstack/js`**, with no framework-agnostic state-machine layer (as Ark UI uses Zag.js). BrishStack targets one runtime, and its signals already give the testable, explicit state such a layer would provide.
+- **Built directly on `@brishstack/js` and `@brishstack/web`** (so they are browser-only), with no framework-agnostic state-machine layer (as Ark UI uses Zag.js). BrishStack targets one runtime, and its signals already give the testable, explicit state such a layer would provide.
 - **No styles, no `@brishstack/css` dependency.** Parts expose `data-state`, `data-disabled` and similar attributes for styling. `@brishstack/ui` adds the BrishStack look on top; anyone can use `primitives` with their own design.
 - Every primitive is tested in real browsers with keyboard and screen-reader semantics checked by axe-core (decision 8), and is translatable and right-to-left aware.
 
@@ -52,7 +55,7 @@ The order is the build order: each package only depends on packages above it.
 { "extends": "@brishstack/tsconfig" }
 ```
 
-The preset sets `"jsx": "preserve"`: `tsc` type-checks JSX (with `jsxImportSource` pointing at `@brishstack/js`) and leaves it untransformed. The `@brishstack/compiler` build plugin (Vite, Rollup, esbuild, Bun) or its command-line tool then compiles JSX to direct DOM code, with `<template>` cloning for SolidJS-level speed. Reactive code is written one way: call signals like any function (`count()`, `user().name`) and the compiler keeps those places live. JSX run without the compiler is a syntax error, never a silent "renders once". Pages with no build step use `html` tagged templates, where anything live is written as a function (`${() => count()}`). Nothing from React is used.
+The preset sets `"jsx": "react-jsx"` with `jsxImportSource` set to `@brishstack/js`: it is TypeScript's name for the automatic JSX runtime, and nothing from React is used. The `@brishstack/compiler` build plugin (Vite, Rollup, esbuild, Bun) or its command-line tool compiles JSX from source to direct code, with `<template>` cloning for SolidJS-level speed. Element types come from the renderer the project imports (`@brishstack/web` adds the HTML, SVG and MathML elements). Reactive code is written one way: call signals like any function (`count()`, `user().name`) and the compiler keeps those places live. JSX run without the compiler fails with an error, never a silent "renders once". Pages with no build step use `html` tagged templates, where anything live is written as a function (`${() => count()}`).
 
 **6. Output: ES modules only.** ES2022 output with `.js` and `.d.ts` files and an `exports` map. No CommonJS build: it would double the output and allow two copies of the runtime (one ES module, one CommonJS).
 
@@ -116,19 +119,19 @@ Bootstrap 5 also uses `--bs-*` variables and `data-bs-*` attributes. To avoid cl
 - it is documented on the docs site;
 - BrishCore has run on the published version for at least a month.
 
-Repositories stay private until their package's first `0.1.0` release, and become public at release.
+A repository stays private until the first `0.1.0` release of one of its packages, and becomes public at that release.
 
 ## Documentation
 
 **19–20. Docs are built with BrishStack's own tool, `@brishstack/press`.**
 - `press` is developed as a real package, but promised only for BrishStack's own docs until it is proven; then its configuration and theme become a stable public API.
 - Markdown parsing and code highlighting use established libraries (such as `markdown-it` and `shiki`) at build time only. Nothing from them ships to readers' browsers. The no-runtime-dependency rule applies to code that runs on users' sites, not to build tools.
-- Each package keeps its documentation in its own `docs/` folder; the `docs` repository assembles them at build time.
+- Each package keeps its documentation in its own `docs/` folder; the `brishstack/docs` repository assembles them at build time.
 - The docs site is hosted on a subdomain of brishstack.com (name to be decided). brishstack.com itself belongs to BrishStack's main product.
 
 ## How BrishCore uses the stack
 
-**21. Pinned versions, bundled into releases.** BrishCore lists exact `@brishstack/*` versions in its `package.json` and copies their built files into `public/assets/` when a release is built. Sites never load BrishStack from a CDN at runtime (privacy, intranets, offline installs). Until `0.1.0` is published, BrishCore keeps its current built-in copies.
+**22. Pinned versions, bundled into releases.** BrishCore lists exact `@brishstack/*` versions in its `package.json` and copies their built files into `public/assets/` when a release is built. Sites never load BrishStack from a CDN at runtime (privacy, intranets, offline installs). Until `0.1.0` is published, BrishCore keeps its current built-in copies.
 
 ## Open items
 
