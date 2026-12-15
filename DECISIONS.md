@@ -61,9 +61,9 @@ The preset sets `"jsx": "react-jsx"` with `jsxImportSource` set to `@brishstack/
 
 Supported environments:
 - Browsers: the last two versions of Chrome, Edge, Firefox and Safari; Safari on iOS 16 and later.
-- Server rendering: Node.js 22+ (Node.js 20 reached end-of-life in April 2026), Bun, Deno.
+- Server rendering: Node.js 22+ (Node.js 20 reached end-of-life in April 2026), Bun, Deno. CI renders a page in each.
 
-**7. Build tool: `tsc` for types, the BrishStack compiler for JavaScript.** `tsc` checks types and emits the declaration files. JavaScript output comes from `@brishstack/compiler`'s command-line tool (libraries) or plugin (apps), still one output file per source file, so bundlers can drop unused modules and CDN users load only what they import. A single-file bundle can be added per package with esbuild if needed.
+**7. Build tool: `tsc`, and the BrishStack compiler wherever there is JSX.** `tsc` checks types and emits the declaration files. A package with no JSX (`signals`, `js`, `store`, `web`, `compiler`) has its JavaScript emitted by `tsc` too: the compiler would only strip the types, giving the same output with one more tool. A package with JSX (`primitives`, `ui` and the rest) gets its JavaScript from `@brishstack/compiler`'s command-line tool, and apps use its plugin. Either way there is one output file per source file, so bundlers can drop unused modules and CDN users load only what they import. A single-file bundle can be added per package with esbuild if needed.
 
 **8. Testing: Vitest, Vitest browser mode with Playwright, and axe-core.**
 - Logic tests run against a simulated DOM (happy-dom).
@@ -104,7 +104,7 @@ Bootstrap 5 also uses `--bs-*` variables and `data-bs-*` attributes. To avoid cl
 ## Releases
 
 **15. Releases: Changesets, GitHub Actions and npm Trusted Publishing.**
-- Each pull request that changes a package includes a changeset describing the change.
+- Each pull request that changes a package includes a changeset describing the change. Before a package's first release, one changeset describes that release, and pull requests keep it up to date.
 - To release, a maintainer runs `npm run version-packages` (Changesets) locally. It bumps the version and writes the changelog; the maintainer commits it with their sign-off and pushes it to `main`.
 - On `main`, the release workflow publishes any version that is not on npm yet, then tags it. Bots never author commits.
 - Publishing uses npm Trusted Publishing (OIDC), so no npm token exists. Every release has a provenance attestation linking it to its source commit; provenance requires the repository to be public.
