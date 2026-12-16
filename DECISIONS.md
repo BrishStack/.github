@@ -26,7 +26,7 @@ Changing a decision is fine. Do it with a pull request that edits this file and 
 | 2 | `brishstack/js` | `@brishstack/store` | State management |
 | 2 | `brishstack/js` | `@brishstack/web` | DOM renderer, JSX element types, `html` templates, server rendering, hydration |
 | 2 | `brishstack/js` | `@brishstack/compiler` | Build plugin (Vite, Rollup, esbuild, Bun) and command-line tool compiling JSX to direct DOM code (`<template>` cloning, server output, hydration); required for JSX |
-| 3 | `brishstack/css` | `@brishstack/css` | Utility CSS engine, build CLI, browser runtime, design tokens |
+| 3 | `brishstack/css` | `@brishstack/css` | Utility CSS engine (Tailwind-compatible), component classes, build CLI, safe browser runtime, design tokens, editor tooling |
 | 3 | `brishstack/ui` | `@brishstack/primitives` | Unstyled, accessible component behaviour: focus, keyboard, ARIA, positioning, dismissal |
 | 4 | `brishstack/ui` | `@brishstack/icons` | Original icon set, stroke and fill |
 | 5 | `brishstack/ui` | `@brishstack/ui` | Styled, accessible components built on `primitives` and `css` |
@@ -72,15 +72,16 @@ Supported environments:
 
 ## Naming and styling
 
-**9. Public prefix: `bs`.** CSS custom properties are `--bs-*`, component classes `.bs-*`, data attributes `data-bs-*`. Utility classes (`flex`, `p-4`) are unprefixed. Product-specific class names (such as BrishCore's `bc-*`) never appear in the packages; applications add their own classes through `className`.
+**9. Public prefix: `bs`.** CSS custom properties are `--bs-*`, data attributes `data-bs-*`, cascade layers `bs.*`. Utility classes (`flex`, `p-4`) and `@brishstack/css`'s component classes (`.btn`, `.card`) are unprefixed: familiar names win over clash-proofing. Component classes live in the `bs.components` layer, below utilities, so any utility overrides them; unlayered page CSS (an app's own `.btn`, Bootstrap's) overrides both, and the docs say so. Product-specific class names (such as BrishCore's `bc-*`) never appear in the packages; applications add their own classes through `className`.
 
 Bootstrap 5 also uses `--bs-*` variables and `data-bs-*` attributes. To avoid clashes on pages that load both, no BrishStack token or attribute may reuse a name Bootstrap 5 defines. A test enforces this against Bootstrap's published list.
 
-**18. Utility class names: familiar, not a clone.**
-- Tailwind-style names where they exist, so Tailwind users feel at home.
-- A generated list of every supported utility is published.
-- The CLI warns about classes it does not recognise.
-- It is **not** a drop-in Tailwind replacement.
+**18. Utility class names: Tailwind-compatible, plus our own.** `@brishstack/css` is a standalone product that competes for Tailwind users on safety and integration, not on speed.
+- Class names, variants and their computed styles follow Tailwind's, for its whole vocabulary, proven by a parity suite in real browsers. A Tailwind user's classes work unchanged.
+- On top: our own utilities, variants and component classes, and safety by default: validated arbitrary values, a fuzzed parser, and a runtime made for markup we don't control.
+- Not a drop-in for Tailwind's JavaScript configuration: `tailwind.config.js` and the plugin API do not carry over; configuration is written in CSS.
+- A generated list of every supported utility is published, and unknown classes get a warning with a suggestion.
+- Our own editor tooling (a VS Code extension and a Prettier plugin) is driven by the same registry.
 - An optional prefix setting (`@prefix "bs"` gives `bs:flex`) is available for pages that also load Tailwind.
 
 ## Icons
