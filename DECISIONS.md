@@ -91,7 +91,7 @@ Bootstrap 5 also uses `--bs-*` variables and `data-bs-*` attributes. To avoid cl
 - Every icon exists in two variants: `<Icon name="trash" variant="fill" />`, with `stroke` as the default.
 - Icons are drafted in batches and reviewed by a person before release.
 - The starting set keeps the 109 icon names already used by BrishCore.
-- Brand logos ship in the same package, named `brand-*` (`brand-github`). They are the exception to the rules above: each keeps its owner's shape, in one colour and one version instead of stroke and fill, and `BRANDS.md` records its source and its owner's rules. As in other icon sets, they are included without the owners' permission, and one is removed if its owner asks. The MIT license does not cover them.
+- Brand logos ship in the same package, named `brand-*` (`brand-github`). They are the exception to the rules above: each is in one colour, with its owner's shape as fill and our line drawing of it as stroke, and `BRANDS.md` records its source and its owner's rules. As in other icon sets, they are included without the owners' permission, and one is removed if its owner asks. The MIT license does not cover them.
 
 ## Legal and community
 
