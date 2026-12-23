@@ -27,8 +27,8 @@ Changing a decision is fine. Do it with a pull request that edits this file and 
 | 2 | `brishstack/js` | `@brishstack/web` | DOM renderer, JSX element types, `html` templates, server rendering, hydration |
 | 2 | `brishstack/js` | `@brishstack/compiler` | Build plugin (Vite, Rollup, esbuild, Bun) and command-line tool compiling JSX to direct DOM code (`<template>` cloning, server output, hydration); required for JSX |
 | 3 | `brishstack/css` | `@brishstack/css` | Utility CSS engine (Tailwind-compatible), component classes, build CLI, safe browser runtime, design tokens, editor tooling |
-| 3 | `brishstack/ui` | `@brishstack/primitives` | Unstyled, accessible component behaviour: focus, keyboard, ARIA, positioning, dismissal |
-| 4 | `brishstack/ui` | `@brishstack/icons` | Original icon set, stroke and fill |
+| 3 | `brishstack/primitives` | `@brishstack/primitives` | Unstyled, accessible component behaviour: focus, keyboard, ARIA, positioning, dismissal |
+| 4 | `brishstack/icons` | `@brishstack/icons` | Original icon set, stroke and fill, and brand logos |
 | 5 | `brishstack/ui` | `@brishstack/ui` | Styled, accessible components built on `primitives` and `css` |
 | 6 | `brishstack/router` | `@brishstack/router` | Client-side router and history |
 | 6 | `brishstack/editor` | `@brishstack/editor` | Block editor, including input-method (IME) helpers for Bangla and other scripts |
@@ -87,10 +87,11 @@ Bootstrap 5 also uses `--bs-*` variables and `data-bs-*` attributes. To avoid cl
 ## Icons
 
 **10–11. An original icon set, drawn from scratch, in stroke and fill styles.**
-- Every icon is newly drawn, so the set is entirely MIT-licensed with no third-party notices. Icons are not traced or adapted from other sets.
+- Every icon is newly drawn, so the set is entirely MIT-licensed with no third-party notices (brand logos aside, see below). Icons are not traced or adapted from other sets.
 - Every icon exists in two variants: `<Icon name="trash" variant="fill" />`, with `stroke` as the default.
 - Icons are drafted in batches and reviewed by a person before release.
 - The starting set keeps the 109 icon names already used by BrishCore.
+- Brand logos ship in the same package, named `brand-*` (`brand-github`). They are the exception to the rules above: each follows its owner's official artwork and usage terms, has one version instead of stroke and fill, and records its source. A logo whose terms do not allow this is left out. The MIT license covers no trademark.
 
 ## Legal and community
 
