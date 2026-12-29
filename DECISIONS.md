@@ -33,7 +33,7 @@ Changing a decision is fine. Do it with a pull request that edits this file and 
 | 6 | `brishstack/router` | `@brishstack/router` | Client-side router and history |
 | 6 | `brishstack/editor` | `@brishstack/editor` | Block editor, including input-method (IME) helpers for Bangla and other scripts |
 | 7 | `brishstack/press` | `@brishstack/press` | Markdown-to-static-site generator (VitePress-style) |
-| 8 | `brishstack/docs` | none | The documentation site, built with `press` |
+| 8 | `brishstack/docs` | none | The eight documentation sites, built with `press`, and the playground |
 
 The order is the build order: each package only depends on packages above it.
 
@@ -118,7 +118,7 @@ Bootstrap 5 also uses `--bs-*` variables and `data-bs-*` attributes. To avoid cl
 - it passes browser tests in Chromium, Firefox and WebKit, and (for UI) axe accessibility checks;
 - translation support is shipped (UI packages);
 - the icon set is complete in both styles (icons);
-- it is documented on the docs site;
+- it is documented on its docs site;
 - BrishCore has run on the published version for at least a month.
 
 A repository stays private until the first `0.1.0` release of one of its packages, and becomes public at that release.
@@ -129,7 +129,9 @@ A repository stays private until the first `0.1.0` release of one of its package
 - `press` is developed as a real package, but promised only for BrishStack's own docs until it is proven; then its configuration and theme become a stable public API.
 - Markdown parsing and code highlighting use established libraries (such as `markdown-it` and `shiki`) at build time only. Nothing from them ships to readers' browsers. The no-runtime-dependency rule applies to code that runs on users' sites, not to build tools.
 - Each package keeps its documentation in its own `docs/` folder; the `brishstack/docs` repository assembles them at build time.
-- The docs site is hosted on a subdomain of brishstack.com (name to be decided). brishstack.com itself belongs to BrishStack's main product.
+- There are eight sites, not one. `docs.brishstack.com` is the main one: it helps people choose a package, teaches them together, has the playground and searches all eight. `js`, `css`, `primitives`, `icons`, `ui`, `router` and `press` each have a site at `<name>.brishstack.com`. `cli` is documented on the main one.
+- All eight are made in `brishstack/docs`, from one shared design.
+- brishstack.com itself belongs to BrishStack's main product.
 
 ## How BrishCore uses the stack
 
@@ -137,6 +139,5 @@ A repository stays private until the first `0.1.0` release of one of its package
 
 ## Open items
 
-- Name of the docs subdomain.
 - Translation design for UI text (planned before `1.0.0`).
 - Trademark registration for "BrishStack".
