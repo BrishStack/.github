@@ -36,8 +36,10 @@ Changing a decision is fine. Do it with a pull request that edits this file and 
 | 7 | `brishstack/press` | `@brishstack/press` | Markdown-to-static-site generator (VitePress-style) |
 | 8 | `brishstack/cli` | `@brishstack/cli` | The commands `brishstack` and `create-brishstack`: new projects, adding packages, one `dev` command, checks and upgrades |
 | 9 | `brishstack/docs` | none | The eight documentation sites, built with `press`, and the playground |
+| – | `brishstack/themes` | none | Colour themes for code editors, one folder for each editor; on the VS Code Marketplace |
+| – | `brishstack/extensions` | none | One extension for code editors that covers all our libraries, one folder for each editor |
 
-The order is the build order: each package only depends on packages above it.
+The order is the build order: each package only depends on packages above it. The two without a number are for code editors, and no package depends on them.
 
 **17. Package boundaries: one package per purpose.** People install only what they use: `store` needs only `signals`, so it works without components or a renderer. `js` holds no DOM code, so other renderers can be added beside `web`. The router, the editor and the compiler are separate packages because they change at different speeds and many apps don't need them. The compiler is a build tool, not runtime code, but it is versioned and released together with `web` because its output targets `web`'s DOM helpers.
 
