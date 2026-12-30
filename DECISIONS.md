@@ -14,8 +14,8 @@ Changing a decision is fine. Do it with a pull request that edits this file and 
 - The packages in `brishstack/js` share one version number. Other packages have their own semantic version. Each package has its own changelog.
 - `@brishstack/signals` (the reactive engine) is a **normal dependency** of the packages that always need it (changed 2026-12-30, before a peer dependency), so one name is enough to install, such as `npm install @brishstack/ui`. Where it is needed only for one entry, as in `router` and `icons`, it is an optional peer dependency.
 - An app must have one copy of the engine: a signal from one copy is not tracked by effects from another. The five `js` packages ask for exactly their own version, and all others accept a wide range, so a package manager can settle on one. `@brishstack/signals` warns at load time if a second copy is present.
-- `@brishstack/css` is a **peer dependency** of packages that use it.
-- Packages without shared state are normal dependencies.
+- `@brishstack/css` is a normal dependency of the packages that use it, `ui` and `press`, for the same reason (changed 2026-12-30). `primitives` does not need it.
+- Our other packages are normal dependencies too.
 
 ## Packages and build order
 
@@ -34,7 +34,8 @@ Changing a decision is fine. Do it with a pull request that edits this file and 
 | 6 | `brishstack/router` | `@brishstack/router` | Router: a plain core for any framework or server, and an adapter for BrishStack |
 | 6 | `brishstack/editor` | `@brishstack/editor` | Block editor, including input-method (IME) helpers for Bangla and other scripts |
 | 7 | `brishstack/press` | `@brishstack/press` | Markdown-to-static-site generator (VitePress-style) |
-| 8 | `brishstack/docs` | none | The eight documentation sites, built with `press`, and the playground |
+| 8 | `brishstack/cli` | `@brishstack/cli` | The commands `brishstack` and `create-brishstack`: new projects, adding packages, one `dev` command, checks and upgrades |
+| 9 | `brishstack/docs` | none | The eight documentation sites, built with `press`, and the playground |
 
 The order is the build order: each package only depends on packages above it.
 
