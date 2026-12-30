@@ -10,10 +10,11 @@ Changing a decision is fine. Do it with a pull request that edits this file and 
 
 **2. Repositories: one per product area.** Packages that change together share a repository under the `BrishStack` GitHub organisation (written `brishstack/<name>` below), with one CI setup, and each is published to npm on its own. A change across packages in one repository lands in one pull request. Across repositories, it lands and releases in the lower package first.
 
-**3. Dependencies between packages: shared runtime as a peer dependency.**
+**3. Dependencies between packages: one shared copy of the engine.**
 - The packages in `brishstack/js` share one version number. Other packages have their own semantic version. Each package has its own changelog.
-- `@brishstack/signals` (the reactive engine) and `@brishstack/css` are **peer dependencies** of packages that use them, so an app always has exactly one copy. Two copies of the engine would silently break reactivity: a signal from one copy is not tracked by effects from the other.
-- `@brishstack/signals` warns at load time if a second copy is present.
+- `@brishstack/signals` (the reactive engine) is a **normal dependency** of the packages that always need it (changed 2026-12-30, before a peer dependency), so one name is enough to install, such as `npm install @brishstack/ui`. Where it is needed only for one entry, as in `router` and `icons`, it is an optional peer dependency.
+- An app must have one copy of the engine: a signal from one copy is not tracked by effects from another. The five `js` packages ask for exactly their own version, and all others accept a wide range, so a package manager can settle on one. `@brishstack/signals` warns at load time if a second copy is present.
+- `@brishstack/css` is a **peer dependency** of packages that use it.
 - Packages without shared state are normal dependencies.
 
 ## Packages and build order
