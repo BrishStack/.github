@@ -31,7 +31,7 @@ Changing a decision is fine. Do it with a pull request that edits this file and 
 | 3 | `brishstack/primitives` | `@brishstack/primitives` | Unstyled, accessible component behaviour: focus, keyboard, ARIA, positioning, dismissal |
 | 4 | `brishstack/icons` | `@brishstack/icons` | Original icon set, stroke and fill, and brand logos |
 | 5 | `brishstack/ui` | `@brishstack/ui` | Styled, accessible components built on `primitives` and `css` |
-| 6 | `brishstack/router` | `@brishstack/router` | Router: a plain core for any framework or server, and an adapter for BrishStack |
+| 6 | `brishstack/router` | `@brishstack/router` | Router: a plain core for any framework or server, and adapters for BrishStack, React, Preact, Vue, Solid, Svelte and Angular |
 | 6 | `brishstack/editor` | `@brishstack/editor` | Block editor, including input-method (IME) helpers for Bangla and other scripts |
 | 7 | `brishstack/press` | `@brishstack/press` | Markdown-to-static-site generator (VitePress-style) |
 | 8 | `brishstack/cli` | `@brishstack/cli` | The commands `brishstack` and `create-brishstack`: new projects, adding packages, one `dev` command, checks and upgrades |
@@ -45,13 +45,13 @@ The order is the build order: each package only depends on packages above it. Th
 
 **21. Headless primitives: `@brishstack/primitives`, the behaviour layer under `ui`.** In the spirit of Radix UI, Base UI and Ark UI: components with all the behaviour and no styles. Dialog, popover, menu, select, combobox, tabs, tooltip, accordion and the rest handle focus management, keyboard interaction, ARIA roles and states, positioning, dismissal (outside click, Escape) and scroll locking, following the WAI-ARIA Authoring Practices.
 - **Two layers in one package.** A behaviour function per component (`createDialog()` returning state and prop getters) for full control, and compound components built on it (`<Dialog.Root>`, `<Dialog.Trigger>`, `<Dialog.Content>`) for everyday use.
-- **For any library** (changed 2026-12-30). `@brishstack/primitives/core` has the behaviour functions, needs `@brishstack/signals` only, and knows no framework. Each component has one description of its parts, and one adapter for each library makes the real parts from it: the main entry for BrishStack, `/react` and `/vue`, and later `/solid` and `/svelte`. So behaviour is written once, and the same tests run for every library. `@brishstack/ui` stays a BrishStack package.
+- **For any library** (changed 2026-12-30). `@brishstack/primitives/core` has the behaviour functions, needs `@brishstack/signals` only, and knows no framework. Each component has one description of its parts, and one adapter for each library makes the real parts from it: the main entry for BrishStack, and `/react`, `/preact`, `/vue`, `/solid`, `/svelte` and `/angular`. So behaviour is written once, and the same tests run for every library. `@brishstack/ui` is for BrishStack today and gets the same six later, as `@brishstack/ui/react/button`: the classes of each component are already apart from what draws it.
 - **No styles, no `@brishstack/css` dependency.** Parts expose `data-state`, `data-disabled` and similar attributes for styling. `@brishstack/ui` adds the BrishStack look on top; anyone can use `primitives` with their own design.
 - Every primitive is tested in real browsers with keyboard and screen-reader semantics checked by axe-core (decision 8), and is translatable and right-to-left aware.
 
 **23. The router has a plain core and thin adapters.** `@brishstack/router/core` has no dependencies and knows no framework: it matches addresses, loads data, handles Back, focus, the title and scroll, and runs in browsers and on servers. `@brishstack/router` is that core plus the views, links and signals of BrishStack.
 - `primitives` is built the same way (decision 21).
-- Adapters for React, Vue and Svelte come later, when someone needs them, as `/react`, `/vue` and `/svelte`. Each includes the functions of the core.
+- Adapters (changed 2026-12-30): `/react`, `/preact`, `/vue`, `/solid`, `/svelte` and `/angular`, the same six as in `primitives`. Each includes the functions of the core, and its framework is an optional peer dependency.
 - `/core` never imports anything outside its own folder. A test checks it.
 
 ## Language, format and tooling
