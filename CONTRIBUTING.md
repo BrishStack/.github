@@ -5,6 +5,7 @@ Thanks for helping. This guide applies to every repository in the BrishStack org
 ## Before you start
 
 - **Bugs:** open an issue with a minimal reproduction. For security problems, do **not** open an issue; follow [SECURITY.md](./SECURITY.md).
+- **Only tried it?** Tell us how it went: [SUPPORT.md](./SUPPORT.md).
 - **New features or API changes:** open an issue first to agree on the design. Public APIs are hard to change once released.
 - **Small fixes** (typos, docs, obvious bugs) can go straight to a pull request.
 
@@ -32,7 +33,7 @@ cd ../your-app && npm link @brishstack/<package>
    - Logic: Vitest unit tests.
    - Anything involving focus, keyboard, layout or events: browser tests (Chromium, Firefox and WebKit via Playwright).
    - Components: the automated accessibility check (axe) must pass.
-2. **Type-check and lint:** `npm run check`.
+2. **Type-check and lint:** `npm run typecheck` and `npm run check`.
 3. **Add a changeset** if the change affects users of the package: `npx changeset`. Pick the version bump using the rules below and describe the change for the changelog. Docs-only and test-only changes don't need one.
 4. **Sign off every commit** (see below).
 5. Open a pull request. All checks must pass before it can be merged.

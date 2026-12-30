@@ -3,3 +3,6 @@ contact_links:
   - name: Report a security vulnerability
     url: https://github.com/BrishStack/.github/blob/main/SECURITY.md
     about: Please report security problems privately, not as issues.
+  - name: Help and feedback
+    url: https://github.com/BrishStack/.github/blob/main/SUPPORT.md
+    about: Which form to choose, and what happens with what you write.

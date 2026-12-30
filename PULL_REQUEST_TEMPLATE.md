@@ -9,7 +9,7 @@
 ## Checklist
 
 - [ ] Tests cover the change and pass (`npm test`)
-- [ ] Types and lint pass (`npm run check`)
+- [ ] Types and lint pass (`npm run typecheck`, `npm run check`)
 - [ ] Changeset added (`npx changeset`), or not needed (docs or tests only)
 - [ ] Docs updated for any public API or keyboard-behaviour change
 - [ ] Every commit is signed off (`git commit -s`)
