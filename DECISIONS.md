@@ -41,12 +41,12 @@ The order is the build order: each package only depends on packages above it.
 
 **21. Headless primitives: `@brishstack/primitives`, the behaviour layer under `ui`.** In the spirit of Radix UI, Base UI and Ark UI: components with all the behaviour and no styles. Dialog, popover, menu, select, combobox, tabs, tooltip, accordion and the rest handle focus management, keyboard interaction, ARIA roles and states, positioning, dismissal (outside click, Escape) and scroll locking, following the WAI-ARIA Authoring Practices.
 - **Two layers in one package.** A behaviour function per component (`createDialog()` returning state and prop getters) for full control, and compound components built on it (`<Dialog.Root>`, `<Dialog.Trigger>`, `<Dialog.Content>`) for everyday use.
-- **Built directly on `@brishstack/js` and `@brishstack/web`** (so they are browser-only), with no framework-agnostic state-machine layer (as Ark UI uses Zag.js). BrishStack targets one runtime, and its signals already give the testable, explicit state such a layer would provide.
+- **For any library** (changed 2026-12-30). `@brishstack/primitives/core` has the behaviour functions, needs `@brishstack/signals` only, and knows no framework. Each component has one description of its parts, and one adapter for each library makes the real parts from it: the main entry for BrishStack, `/react` and `/vue`, and later `/solid` and `/svelte`. So behaviour is written once, and the same tests run for every library. `@brishstack/ui` stays a BrishStack package.
 - **No styles, no `@brishstack/css` dependency.** Parts expose `data-state`, `data-disabled` and similar attributes for styling. `@brishstack/ui` adds the BrishStack look on top; anyone can use `primitives` with their own design.
 - Every primitive is tested in real browsers with keyboard and screen-reader semantics checked by axe-core (decision 8), and is translatable and right-to-left aware.
 
 **23. The router has a plain core and thin adapters.** `@brishstack/router/core` has no dependencies and knows no framework: it matches addresses, loads data, handles Back, focus, the title and scroll, and runs in browsers and on servers. `@brishstack/router` is that core plus the views, links and signals of BrishStack.
-- Decision 21 rejects a framework-agnostic layer in `primitives`. A router differs: it has almost no user interface of its own, so the plain core costs little, and another framework needs only a small adapter.
+- `primitives` is built the same way (decision 21).
 - Adapters for React, Vue and Svelte come later, when someone needs them, as `/react`, `/vue` and `/svelte`. Each includes the functions of the core.
 - `/core` never imports anything outside its own folder. A test checks it.
 
