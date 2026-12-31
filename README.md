@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/BrishStack/.github/main/logo/brishstack-icon.svg" alt="" width="72" height="72">
+
 # BrishStack community health files
 
 Default files for every repository in the [BrishStack](https://github.com/BrishStack) organisation. GitHub uses them for any repository that doesn't have its own copy.

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="BrishStack">
+  <defs>
+    <linearGradient id="stem" x1="3.059" y1="75.765" x2="125.941" y2="124.235" gradientUnits="userSpaceOnUse"><stop stop-color="#4d6f93"/><stop offset="1" stop-color="#24425f"/></linearGradient>
+    <linearGradient id="top" x1="59" y1="104" x2="153" y2="10" gradientUnits="userSpaceOnUse"><stop stop-color="#c9e8f3"/><stop offset="1" stop-color="#7dbfe0"/></linearGradient>
+    <linearGradient id="low" x1="169" y1="190" x2="59" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#1c6ea8"/><stop offset="1" stop-color="#4aa6d6"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="252" height="252" rx="54" fill="#edf5f8" stroke="#c3dae6" stroke-width="4"/>
+  <g transform="translate(38.23 33.06) scale(0.94)">
+    <path d="M29 10L60 10L60 50L100 50L100 140L60 140L60 190L29 190L29 10Z" fill="url(#stem)"/>
+    <path d="M59 57L59 10L106 10C131.957 10 153 31.043 153 57C153 82.957 131.957 104 106 104C80.043 104 59 82.957 59 57Z" fill="url(#top)"/>
+    <path d="M114 190L59 190L59 135C59 104.624 83.624 80 114 80C144.376 80 169 104.624 169 135C169 165.376 144.376 190 114 190Z" fill="url(#low)"/>
+  </g>
+</svg>
