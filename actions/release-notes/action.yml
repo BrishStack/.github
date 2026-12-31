@@ -1,0 +1,9 @@
+name: Release notes
+description: Makes a GitHub Release, with the text of the changelog, for each version tag that has none yet.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: node "$GITHUB_ACTION_PATH/notes.mjs"
