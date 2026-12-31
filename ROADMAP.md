@@ -11,7 +11,7 @@ All packages are on npm since 31 December 2026, as `0.1`. Each is tested in thre
 | `js` | signals, components, store, compiler, server rendering | see its own roadmap |
 | `css` | classes, component classes, command, Vite plugin, use in the browser | see its own roadmap |
 | `icons` | 304 icons in two styles, and 32 company logos | |
-| `primitives` | every planned component, for BrishStack and six other frameworks | not tried with screen readers or by touch on real devices |
+| `primitives` | every planned component, for BrishStack and six other frameworks | not tried with screen readers; by touch, only three components on an Android phone |
 | `ui` | 84 components, a theme builder, the `bsui` command | the same; works with BrishStack only |
 | `router` | matching, loading, server rendering, for BrishStack and six other frameworks | |
 | `press` | guides, search, languages, live examples | promised only for our own sites for now |

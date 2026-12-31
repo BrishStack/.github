@@ -15,7 +15,7 @@ What the packages are made for, and what is tested. [`js`](https://github.com/Br
 
 Everything is written as ES modules. There is no CommonJS build.
 
-**Not tried yet:** real phones and tablets, and screen readers. The accessibility rules that a program can check are tested; how it sounds is not.
+**Not tried yet:** iPhones, tablets and screen readers. On an Android phone, only three components of `primitives` have been tried by hand: combobox, dialog and slider. The accessibility rules that a program can check are tested; how it sounds is not.
 
 ## Other frameworks
 
