@@ -1,10 +1,10 @@
 # Roadmap
 
-A plan, not a promise. It has no dates, because dates for a small project are guesses. [`js`](https://github.com/BrishStack/js/blob/main/ROADMAP.md) and [`css`](https://github.com/BrishStack/css/blob/main/ROADMAP.md) have a longer version of their own, public from their first release.
+A plan, not a promise. It has no dates, because dates for a small project are guesses. [`js`](https://github.com/BrishStack/js/blob/main/ROADMAP.md) and [`css`](https://github.com/BrishStack/css/blob/main/ROADMAP.md) have a longer version of their own.
 
 ## Where we are
 
-Only `@brishstack/tsconfig` is on npm. The other packages are built and tested, and each has its guides. The repository of a package becomes public with its first release.
+All packages are on npm since 31 December 2026, as `0.1`. Each is tested in three browsers and has its guides at `https://<name>.brishstack.com`.
 
 | Package | Ready | Known gaps |
 | --- | --- | --- |
@@ -15,19 +15,18 @@ Only `@brishstack/tsconfig` is on npm. The other packages are built and tested, 
 | `ui` | 84 components, a theme builder, the `bsui` command | the same; works with BrishStack only |
 | `router` | matching, loading, server rendering, for BrishStack and six other frameworks | |
 | `press` | guides, search, languages, live examples | promised only for our own sites for now |
-| `cli` | a first version | |
+| `cli` | starting, adding to, checking and upgrading a project | not tried on Windows |
 
-## Before the first release, 0.1.0
+## Next
 
-- try the packages on real phones and with screen readers;
-- see every check pass on GitHub, from clean copies;
-- publish the packages and put their sites online.
+- try the packages on real phones, with screen readers, and on Windows;
+- fix what the first users find.
 
 ## Until 1.0
 
 Real use, and what it teaches us. It is expected to change some names. When a package becomes `1.0.0` is in decision 16 of [DECISIONS.md](./DECISIONS.md).
 
-Also planned: an extension for code editors, and `editor`, for text made of blocks.
+Also planned: `editor`, for text made of blocks.
 
 ## How to move something up
 
