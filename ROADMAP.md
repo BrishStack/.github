@@ -14,14 +14,13 @@ All packages are on npm as `0.1`: `editor` since 2 January 2027, the others sinc
 | `primitives` | every planned component, for BrishStack and six other frameworks | not tried with screen readers; by touch, only three components on an Android phone |
 | `ui` | 84 components, a theme builder, the `bsui` command | the same; works with BrishStack only |
 | `router` | matching, loading, server rendering, for BrishStack and six other frameworks | |
-| `editor` | text made of blocks, with pictures, videos, files and columns, for BrishStack and six other frameworks | no tables yet; not tried on phones or with screen readers |
+| `editor` | text made of blocks, with tables, pictures, videos, files and columns, for BrishStack and six other frameworks | not tried on phones or with screen readers |
 | `press` | guides, search, languages, live examples | promised only for our own sites for now |
 | `cli` | starting, adding to, checking and upgrading a project | not tried on Windows |
 
 ## Next
 
 - try the packages on real phones, with screen readers, and on Windows;
-- tables in `editor`;
 - fix what the first users find.
 
 ## Until 1.0
