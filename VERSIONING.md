@@ -32,6 +32,7 @@ A package becomes `1.0.0` under the conditions of decision 16 in [DECISIONS.md](
 | `ui` | The same, the names of the theme values, and the `bsui` command. Files that `bsui add` copied are yours, and we never change them |
 | `icons` | The names of the icons. A drawing may get better in any release. A company logo may change or go at any time, when its owner changes it or asks for it |
 | `router` | How addresses are written and matched |
+| `editor` | The shape of a document and how it is checked, the commands, the keys, and the `--editor-*` variables for styling |
 | `press` | The settings, the `bspress` command, and the addresses it gives to pages |
 
 Not covered, and free to change in any release:

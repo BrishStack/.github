@@ -19,16 +19,16 @@ Everything is written as ES modules. There is no CommonJS build.
 
 ## Other frameworks
 
-`primitives` and `router` work with BrishStack and with six other frameworks. All of them have the same components and functions.
+`primitives`, `router` and `editor` work with BrishStack and with six other frameworks. All of them have the same components and functions.
 
-| Framework | `primitives` | `router` |
-| --- | --- | --- |
-| React | 19 | 19 |
-| Preact | 11 | 11 |
-| Vue | 3.5 | 3.5 |
-| Solid | 2 | 2 |
-| Svelte | 5.29 and later | 5.3 and later |
-| Angular | 22 | 22 |
+| Framework | `primitives` | `router` | `editor` |
+| --- | --- | --- | --- |
+| React | 19 | 19 | 19 |
+| Preact | 11 | 11 | 11 |
+| Vue | 3.5 | 3.5 | 3.5 |
+| Solid | 2 | 2 | 2 |
+| Svelte | 5.29 and later | 5.3 and later | 5.3 and later |
+| Angular | 22 | 22 | 22 |
 
 The tests run with the newest version of each, not with the oldest one in the table. Anything else can use the `/core` entry, which knows no framework.
 
